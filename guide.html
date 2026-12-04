@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Damage Guide // ZENLESS LAB</title><link rel="stylesheet" href="css/style.css"><script src="js/main.js" defer></script></head>
+<body><div class="scanline"></div><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">Z</span><span>ZENLESS<span class="brand-sub">// DAMAGE LAB</span></span></a><button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button><nav class="nav"><a href="index.html">HOME</a><a href="calculator.html">CALCULATOR</a><a href="agents.html">AGENTS</a><a class="active" href="guide.html">DAMAGE GUIDE</a><a href="about.html">ABOUT</a></nav></header>
+<main class="container page-main">
+  <div class="page-title"><p class="eyebrow">KNOWLEDGE BASE / MODULE 03</p><h1>DAMAGE <span class="accent">GUIDE</span></h1><p>Kenali parameter dasar yang digunakan oleh ZENLESS // DAMAGE LAB.</p></div>
+  <section class="guide-list">
+    <article class="guide-item"><div class="guide-code">01</div><div><h2>ATK — ATTACK</h2><p>ATK merupakan nilai serangan yang menjadi dasar perhitungan damage pada model kalkulator ini. Semakin tinggi ATK, semakin besar damage dasar yang dihasilkan.</p><code>Base Damage = ATK × Skill Multiplier</code></div></article>
+    <article class="guide-item"><div class="guide-code">02</div><div><h2>CR — CRITICAL RATE</h2><p>Critical Rate adalah peluang serangan menghasilkan critical hit. Dalam kalkulator ini, CR dimasukkan dalam persen dan dibatasi dari 0% sampai 100%.</p><code>CR Decimal = CR ÷ 100</code></div></article>
+    <article class="guide-item"><div class="guide-code">03</div><div><h2>CD — CRITICAL DAMAGE</h2><p>Critical Damage menunjukkan bonus damage ketika serangan menghasilkan critical hit. Contohnya CD 150% berarti critical hit memberikan tambahan 150% dari damage dasar.</p><code>Critical = Normal × (1 + CD)</code></div></article>
+    <article class="guide-item"><div class="guide-code">04</div><div><h2>SKILL MULTIPLIER</h2><p>Multiplier merupakan persentase pengali skill. Nilai 500% dikonversi menjadi 5 dalam proses kalkulasi.</p><code>Multiplier Decimal = Multiplier ÷ 100</code></div></article>
+    <article class="guide-item"><div class="guide-code">05</div><div><h2>DMG BONUS, DEF & RES</h2><p>DMG Bonus menambah damage. DEF Reduction dan RES dimodelkan sebagai pengurang damage sederhana agar pengguna dapat mencoba skenario musuh yang berbeda.</p><code>Final = Base × (1 + Bonus) × (1 − DEF) × (1 − RES)</code></div></article>
+  </section>
+  <section class="formula-panel"><p class="eyebrow">CORE FORMULAS</p><h2>THE DAMAGE <span class="accent">MODEL</span></h2>
+    <div class="formula-row"><span>Normal Damage</span><code>Base × (1 + Bonus) × (1 − DEF) × (1 − RES)</code></div>
+    <div class="formula-row"><span>Critical Damage</span><code>Normal Damage × (1 + CD)</code></div>
+    <div class="formula-row"><span>Average Damage</span><code>Normal × (1 + CR × CD)</code></div>
+    <p class="small-note">CR, CD, Bonus, DEF, dan RES diubah ke bentuk desimal sebelum dihitung. Model ini disederhanakan untuk keperluan pembelajaran JavaScript, bukan formula resmi atau simulasi lengkap damage Zenless Zone Zero.</p>
+  </section>
+</main><footer class="site-footer"><span>ZENLESS // DAMAGE LAB</span><span>UNOFFICIAL FAN-MADE PROJECT · 2026</span></footer></body></html>

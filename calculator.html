@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Damage Calculator // ZENLESS LAB</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script><script src="js/calculator.js" defer></script>
+</head>
+<body>
+  <div class="scanline"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">Z</span><span>ZENLESS<span class="brand-sub">// DAMAGE LAB</span></span></a>
+    <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+    <nav class="nav"><a href="index.html">HOME</a><a class="active" href="calculator.html">CALCULATOR</a><a href="agents.html">AGENTS</a><a href="guide.html">DAMAGE GUIDE</a><a href="about.html">ABOUT</a></nav>
+  </header>
+  <main class="container page-main">
+    <div class="page-title"><p class="eyebrow">COMBAT SIMULATION / MODULE 01</p><h1>DAMAGE <span class="accent">CALCULATOR</span></h1><p>Masukkan statistik Agent dan parameter musuh untuk mendapatkan estimasi damage.</p></div>
+    <div class="calculator-layout">
+      <section class="data-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">INPUT TERMINAL</span><h2>AGENT PARAMETERS</h2></div><span class="panel-number">01 / INPUT</span></div>
+        <form id="damageForm" novalidate>
+          <div class="field-group">
+            <label for="agentName">AGENT NAME <span class="optional">OPTIONAL</span></label>
+            <input id="agentName" type="text" placeholder="Contoh: Evelyn" maxlength="30">
+          </div>
+          <div class="input-grid">
+            <div class="field-group"><label for="atk">ATK <span class="required">*</span></label><input id="atk" type="number" min="1" max="100000" step="1" value="3000" required><small>Total Attack karakter</small></div>
+            <div class="field-group"><label for="multiplier">SKILL MULTIPLIER (%) <span class="required">*</span></label><input id="multiplier" type="number" min="0" max="100000" step="0.1" value="500" required><small>Contoh 500 berarti 500%</small></div>
+            <div class="field-group"><label for="cr">CRITICAL RATE (%) <span class="required">*</span></label><input id="cr" type="number" min="0" max="100" step="0.1" value="70" required><small>Rentang 0–100%</small></div>
+            <div class="field-group"><label for="cd">CRITICAL DAMAGE (%) <span class="required">*</span></label><input id="cd" type="number" min="0" max="1000" step="0.1" value="150" required><small>Bonus damage critical</small></div>
+            <div class="field-group"><label for="bonus">DMG BONUS (%)</label><input id="bonus" type="number" min="-100" max="1000" step="0.1" value="0"><small>Bonus damage tambahan</small></div>
+            <div class="field-group"><label for="defense">ENEMY DEF REDUCTION (%)</label><input id="defense" type="number" min="0" max="100" step="0.1" value="0"><small>Model sederhana: pengurangan damage</small></div>
+            <div class="field-group"><label for="resistance">ENEMY RES (%)</label><input id="resistance" type="number" min="-100" max="100" step="0.1" value="0"><small>Nilai negatif berarti target rentan</small></div>
+            <div class="field-group"><label for="hits">NUMBER OF HITS</label><input id="hits" type="number" min="1" max="999" step="1" value="1"><small>Jumlah hit dengan nilai sama</small></div>
+          </div>
+          <p id="formError" class="form-error" role="alert"></p>
+          <div class="form-actions"><button class="btn btn-primary" type="submit">CALCULATE DAMAGE ↗</button><button class="btn btn-outline" type="reset" id="resetBtn">RESET</button></div>
+        </form>
+      </section>
+      <aside class="result-panel" aria-live="polite">
+        <div class="panel-heading"><div><span class="panel-kicker">SIMULATION OUTPUT</span><h2>RESULT ANALYSIS</h2></div><span class="live-tag">● READY</span></div>
+        <div class="result-agent"><span class="agent-avatar">Z</span><div><small>SELECTED AGENT</small><strong id="resultAgent">CUSTOM AGENT</strong></div></div>
+        <div class="result-main"><span>AVERAGE DAMAGE / HIT</span><strong id="averageDamage">30,750</strong><small>EXPECTED DAMAGE</small></div>
+        <div class="result-stats">
+          <div><span>NON-CRIT DAMAGE</span><b id="normalDamage">15,000</b></div>
+          <div><span>CRIT DAMAGE</span><b class="accent" id="criticalDamage">37,500</b></div>
+          <div><span>TOTAL DAMAGE</span><b id="totalDamage">30,750</b></div>
+          <div><span>CRIT CHANCE</span><b id="resultCR">70%</b></div>
+        </div>
+        <div class="result-note"><span>ⓘ</span><p>Average Damage = Normal Damage × (1 + CR × CD). Hasil total menggunakan jumlah hit yang dimasukkan.</p></div>
+        <div class="result-footer">SIMULATION COMPLETE <span>■ ■ ■ ■ ■</span></div>
+      </aside>
+    </div>
+    <section class="section compact-section"><div class="section-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2>CALCULATION <span class="accent">FLOW</span></h2></div></div>
+      <div class="steps-grid"><div class="step"><b>01</b><h3>Input Stats</h3><p>Masukkan ATK, CR, CD, dan multiplier skill.</p></div><div class="step"><b>02</b><h3>Process</h3><p>JavaScript mengolah data dan memvalidasi input.</p></div><div class="step"><b>03</b><h3>Get Result</h3><p>Hasil normal, critical, dan average damage ditampilkan.</p></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>ZENLESS // DAMAGE LAB</span><span>UNOFFICIAL FAN-MADE PROJECT · 2026</span></footer>
+</body>
+</html>
